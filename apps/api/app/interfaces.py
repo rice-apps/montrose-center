@@ -6,7 +6,9 @@ of the contracts so providers can supply real implementations or test doubles.
 """
 
 from typing import Protocol
+from uuid import UUID
 
+from app.schemas.catalog import Resource
 from app.schemas.chats import Chat, ChatSummary, Message, SendMessageResponse
 from app.schemas.resource_search import ResourceSearchResult
 
@@ -63,3 +65,19 @@ class ResourceSearchServiceProtocol(Protocol):
     """Validated search operation exposed to the agent tool and catalog API."""
 
     def search_services(self, query: str, limit: int = 10) -> list[ResourceSearchResult]: ...
+
+
+class CatalogRepositoryProtocol(Protocol):
+    """Read operations needed by the resource catalog."""
+
+    def list_resources(self, limit: int = 10, offset: int = 0) -> list[Resource]: ...
+
+    def get_resource(self, service_id: UUID) -> Resource: ...
+
+
+class CatalogServiceProtocol(Protocol):
+    """Catalog reads exposed to HTTP handlers."""
+
+    def list_resources(self, limit: int = 10, offset: int = 0) -> list[Resource]: ...
+
+    def get_resource(self, service_id: UUID) -> Resource: ...

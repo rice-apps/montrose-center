@@ -1,7 +1,10 @@
-"""Read active services for the agent's catalog prompt."""
+"""Read active services for the agent and resource catalog."""
+
+from uuid import UUID
 
 from supabase import Client
 
+from app.schemas.catalog import Resource
 from app.schemas.resource_search import ResourceSearchResult
 
 
@@ -41,3 +44,30 @@ class ResourceRepository:
             )
             for row in rows
         ]
+
+    def list_resources(self, limit: int = 10, offset: int = 0) -> list[Resource]:
+        result = (
+            self.client.table("services")
+            .select("*")
+            .eq("is_active", True)
+            .order("service_name")
+            .order("service_id")
+            .range(offset, offset + limit - 1)
+            .execute()
+        )
+
+        return [Resource(**row) for row in result.data]
+
+    def get_resource(self, service_id: UUID) -> Resource:
+        result = (
+            self.client.table("services")
+            .select("*")
+            .eq("service_id", str(service_id))
+            .eq("is_active", True)
+            .execute()
+        )
+
+        if not result.data:
+            raise LookupError("Resource not found.")
+
+        return Resource(**result.data[0])

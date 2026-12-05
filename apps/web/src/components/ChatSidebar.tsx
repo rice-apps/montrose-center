@@ -1,7 +1,8 @@
 "use client";
 
 import styles from './ChatSidebar.module.css';
-import { Plus, Search, UserRound, ChevronRight, MessageCircle } from 'lucide-react';
+import Link from "next/link";
+import { Plus, Search, UserRound, ChevronRight, MessageCircle, Table } from 'lucide-react';
 import type { ReactElement } from "react";
 import type { ChatSummary } from "@/lib/api";
 
@@ -67,6 +68,10 @@ export function ChatSidebar(props: ChatSidebarProps): ReactElement{
     <button type="button" className={styles.newChat} onClick={props.onNewChat}>
         <Plus/><p className={styles.label}>New chat</p>
     </button>
+    <Link href="/services" className={styles.catalogLink}>
+      <Table size={20} aria-hidden="true" />
+      Browse resources
+    </Link>
     <div className={styles.heading}>
       <p className={styles.label}>Recent chats</p><Search/>
     </div>

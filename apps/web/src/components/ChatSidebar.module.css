@@ -195,6 +195,24 @@ p.label{
     text-align: left;
 }
 
+.catalogLink {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: var(--label-size);
+}
+
+.catalogLink:hover {
+    background: #EBEBEB;
+}
+
+.catalogLink:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: -2px;
+}
+
 .listItems svg {
     flex-shrink: 0;
 }
